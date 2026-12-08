@@ -1,4 +1,4 @@
-import AceEditor from "discourse/components/ace-editor";
+import CodeEditor from "discourse/components/code-editor";
 import DButton from "discourse/components/d-button";
 import { i18n } from "discourse-i18n";
 
@@ -12,10 +12,10 @@ export default <template>
       {{i18n "custom_splash_html_builder.html_label"}}
     </label>
     <div class="custom-splash-html-builder__editor">
-      <AceEditor
-        @content={{@controller.html}}
+      <CodeEditor
+        @value={{@controller.html}}
         @onChange={{@controller.updateHtml}}
-        @mode="html"
+        @language="html"
         @resizable={{true}}
       />
     </div>
@@ -24,10 +24,10 @@ export default <template>
       {{i18n "custom_splash_html_builder.css_label"}}
     </label>
     <div class="custom-splash-html-builder__editor">
-      <AceEditor
-        @content={{@controller.css}}
+      <CodeEditor
+        @value={{@controller.css}}
         @onChange={{@controller.updateCss}}
-        @mode="css"
+        @language="css"
         @resizable={{true}}
       />
     </div>
